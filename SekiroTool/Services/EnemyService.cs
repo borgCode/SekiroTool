@@ -1,5 +1,4 @@
 ﻿using SekiroTool.Enums;
-using SekiroTool.GameIds;
 using SekiroTool.Interfaces;
 using SekiroTool.Memory;
 using SekiroTool.Utilities;
@@ -48,21 +47,6 @@ public class EnemyService(IMemoryService memoryService, HookManager hookManager,
     
     public void ToggleTargetingView(bool isEnabled) =>
         memoryService.Write(TargetingView.Base, isEnabled);
-
-    public void SkipDragonPhaseOne()
-    {
-        var dragonHandle = Handles.GetDragonHandle(Offsets.Version);
-        if (!dragonHandle.HasValue) return;
-        
-        var bytes = AsmLoader.GetAsmBytes(AsmScript.DragonSkipPhaseOne);
-        AsmHelper.WriteAbsoluteAddresses(bytes, [
-            (memoryService.Read<nint>(WorldChrMan.Base), 0x0 + 2),
-            (dragonHandle.Value, 0xA + 2),
-            (Functions.GetChrInsWithHandle, 0x18 + 2)
-        ]);
-
-        memoryService.AllocateAndExecute(bytes);
-    }
 
     public void ToggleDragonActCombo(byte[] actArray, bool isEnabled, bool shouldDoStage1Twice)
     {

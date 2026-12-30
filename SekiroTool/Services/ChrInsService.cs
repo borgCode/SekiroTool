@@ -32,6 +32,9 @@ public class ChrInsService(IMemoryService memoryService) : IChrInsService
     public void SetHpNode(nint chrIns, int nodeNum) =>
         memoryService.Write(GetChrDataPtr(chrIns) + (int)ChrIns.ChrDataOffsets.CurrentBossNode, nodeNum);
 
+    public bool HasAiThink(nint chrIns) =>
+        memoryService.FollowPointers(chrIns, [ChrIns.ComManipulator, ChrIns.AiThink], true, false) != 0;
+
     #endregion
 
 

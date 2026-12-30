@@ -433,7 +433,6 @@ public static class Offsets
         public static nint AddExperience;
         public static nint ApplySpEffect;
         public static nint ItemSpawn;
-        public static nint GetChrInsWithHandle;
         public static nint ForceAnimation;
         public static nint FrpgCastRay;
         public static nint StopMusic;
@@ -741,14 +740,6 @@ public static class Offsets
             Version1_2_0 => 0x910B90,
             Version1_3_0 or Version1_4_0 => 0x911090,
             Version1_5_0 or Version1_6_0 => 0x91C970,
-            _ => 0
-        };
-
-        Functions.GetChrInsWithHandle = moduleBase + Version switch
-        {
-            Version1_2_0 => 0xA37E30,
-            Version1_3_0 or Version1_4_0 => 0xA384C0,
-            Version1_5_0 or Version1_6_0 => 0xA49F90,
             _ => 0
         };
 
@@ -1173,7 +1164,6 @@ public static class Offsets
         PrintOffset("Warp", Functions.Warp);
         PrintOffset("ApplySpEffect", Functions.ApplySpEffect);
         PrintOffset("ItemSpawn", Functions.ItemSpawn);
-        PrintOffset("GetChrInsWithHandle", Functions.GetChrInsWithHandle);
         PrintOffset("ForceAnimation", Functions.ForceAnimation);
         PrintOffset("FrpgCastRay", Functions.FrpgCastRay);
         PrintOffset("GetItemSlot", Functions.GetItemSlot);

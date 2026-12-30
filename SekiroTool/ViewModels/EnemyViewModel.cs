@@ -17,6 +17,7 @@ public class EnemyViewModel : BaseViewModel
 
     public const int TowerGeniEntityId = 1110800;
     public const int Geni3EntityId = 1120830;
+    public const int OldDragonHealthBarEntityId = 2500810;
 
     public EnemyViewModel(IEnemyService enemyService, HotkeyManager hotkeyManager, IStateService stateService,
         IDebugDrawService debugDrawService, IEventService eventService, IChrInsService chrInsService)
@@ -268,7 +269,7 @@ public class EnemyViewModel : BaseViewModel
         _hotkeyManager.RegisterAction(HotkeyActions.SkipDragonPhaseOne, () =>
         {
             if (!AreOptionsEnabled) return;
-            _enemyService.SkipDragonPhaseOne();
+            SkipDragonPhaseOne();
         });
         _hotkeyManager.RegisterAction(HotkeyActions.TriggerDragonFinalAttack, () =>
         {
@@ -330,7 +331,12 @@ public class EnemyViewModel : BaseViewModel
         AreOptionsEnabled = false;
     }
 
-    private void SkipDragonPhaseOne() => _enemyService.SkipDragonPhaseOne();
+    private void SkipDragonPhaseOne()
+    {
+        nint chrIns = _chrInsService.GetChrInsByEntityId(OldDragonHealthBarEntityId);
+        if (chrIns == 0 || !_chrInsService.HasAiThink(chrIns)) return;
+        _chrInsService.SetHp(chrIns, 0);
+    }
     
     private void TriggerFinalDragonAttack()
     {

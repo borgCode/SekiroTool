@@ -56,8 +56,6 @@ public class AoBScanner(IMemoryService memoryService)
             () => Offsets.Functions.AddExperience = FindAddressByPattern(Patterns.AddExperience),
             () => Offsets.Functions.ApplySpEffect = FindAddressByPattern(Patterns.ApplySpEffect),
             () => Offsets.Functions.ItemSpawn = FindAddressByPattern(Patterns.ItemSpawn),
-            () => Offsets.Functions.GetChrInsWithHandle =
-                FindAddressByPattern(Patterns.GetEnemyInsWithPackedWorldIdAndChrId),
             () => Offsets.Functions.RemoveSpEffect = FindAddressByPattern(Patterns.RemoveEffect),
             () => Offsets.Functions.GetGoodsParam = FindAddressByPattern(Patterns.GetGoodsParam),
             () => Offsets.Functions.FrpgCastRay = FindAddressByPattern(Patterns.FrpgCastRay),
@@ -191,7 +189,6 @@ Console.WriteLine($"Functions.GetEvent: 0x{Offsets.Functions.GetEvent:X}");
 Console.WriteLine($"Functions.Warp: 0x{Offsets.Functions.Warp:X}");
 Console.WriteLine($"Functions.ApplySpEffect: 0x{Offsets.Functions.ApplySpEffect:X}");
 Console.WriteLine($"Functions.ItemSpawn: 0x{Offsets.Functions.ItemSpawn:X}");
-Console.WriteLine($"Functions.GetChrInsWithHandle: 0x{Offsets.Functions.GetChrInsWithHandle:X}");
 Console.WriteLine($"Functions.ForceAnimation: 0x{Offsets.Functions.ForceAnimation:X}");
 Console.WriteLine($"Functions.FrpgCastRay: 0x{Offsets.Functions.FrpgCastRay:X}");
 Console.WriteLine($"Functions.GetItemSlot: 0x{Offsets.Functions.GetItemSlot:X}");

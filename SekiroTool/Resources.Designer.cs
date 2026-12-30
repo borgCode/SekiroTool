@@ -210,29 +210,6 @@ namespace SekiroTool {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 48 b9 00 00 00 00 00    movabs rcx,0x0
-        ///00 00 00
-        ///48 ba ba 00 03 10 00    movabs rdx,0x100300ba
-        ///00 00 00
-        ///48 83 ec 28             sub    rsp,0x28
-        ///48 b8 00 00 00 00 00    movabs rax,0x0
-        ///00 00 00
-        ///ff d0                   call   rax
-        ///48 83 c4 28             add    rsp,0x28
-        ///48 85 c0                test   rax,rax
-        ///74 29                   je     56 &lt;exit&gt;
-        ///48 8b 00                mov    rax,QWORD PTR [rax]
-        ///48 89 c3                mov    rbx,rax
-        ///48 8b 40 58             mov    rax,QWORD PTR [rax+0x58]
-        ///48 83  [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string DragonSkipPhaseOne {
-            get {
-                return ResourceManager.GetString("DragonSkipPhaseOne", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 48 89 e5                mov    rbp,rsp
         ///48 81 ec 08 06 00 00    sub    rsp,0x608
         ///48 8d 8d e0 fb ff ff    lea    rcx,[rbp-0x420]

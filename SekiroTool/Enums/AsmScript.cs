@@ -5,7 +5,6 @@ namespace SekiroTool.Enums;
 public enum AsmScript
 {
     GetChrInsByEntityId,
-    DragonSkipPhaseOne,
     DragonActCombo,
     ButterflyNoSummons,
     SnakeCanyonIntroAnimationLoop,
